@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartInvoice - Invoice Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>SmartInvoice</h1>
+        <p>Simple invoicing for your business</p>
+    </div>
+
+    <button class="tag" onclick="showUpgrade()">
+        UPGRADE TO PRO
+    </button>
+</header>
+
+<main>
+
+    <div class="toolbar">
+        <button class="secondary" onclick="saveInvoice()">Save Invoice</button>
+        <button class="secondary" onclick="loadInvoice()">Load Saved</button>
+        <button class="primary" onclick="downloadPDF()">Download PDF</button>
+    </div>
+
+    <section class="panel">
+        <h2>Invoice Information</h2>
+        <div class="grid">
+            <label>Invoice Number
+                <input id="invoiceNumber">
+            </label>
+            <label>Invoice Date
+                <input type="date" id="invoiceDate">
+            </label>
+            <label>Due Date
+                <input type="date" id="dueDate">
+            </label>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Business Information</h2>
+        <div class="grid">
+            <label>Business Name
+                <input id="businessName" placeholder="Your Business Name">
+            </label>
+            <label>Email
+                <input id="businessEmail" type="email" placeholder="you@example.com">
+            </label>
+        </div>
+        <label>Business Address
+            <textarea id="businessAddress" placeholder="Business address"></textarea>
+        </label>
+    </section>
+
+    <section class="panel">
+        <h2>Bill To</h2>
+        <div class="grid">
+            <label>Customer Name
+                <input id="customerName" placeholder="Customer Name">
+            </label>
+            <label>Customer Email
+                <input id="customerEmail" type="email" placeholder="customer@example.com">
+            </label>
+        </div>
+        <label>Customer Address
+            <textarea id="customerAddress" placeholder="Customer address"></textarea>
+        </label>
+    </section>
+
+    <section class="panel">
+        <h2>Products & Services</h2>
+
+        <div class="table-heading">
+            <span>Description</span>
+            <span>Qty</span>
+            <span>Rate ($)</span>
+            <span>Amount</span>
+            <span></span>
+        </div>
+
+        <div id="items"></div>
+
+        <button class="secondary add-button" onclick="addItem()">
+            + Add Item
+        </button>
+    </section>
+
+    <section class="panel totals">
+        <h2>Invoice Summary</h2>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="subtotal">$0.00</strong>
+        </div>
+
+        <div class="summary-row">
+            <label for="taxRate">Tax (%)</label>
+            <input type="number" id="taxRate" value="0" min="0" max="100" step="0.01">
+        </div>
+
+        <div class="summary-row">
+            <label for="discount">Discount ($)</label>
+            <input type="number" id="discount" value="0" min="0" step="0.01">
+        </div>
+
+        <div class="summary-row">
+            <span>Tax Amount</span>
+            <strong id="taxAmount">$0.00</strong>
+        </div>
+
+        <div class="summary-row grand-total">
+            <span>Total Amount</span>
+            <strong id="grandTotal">$0.00</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Additional Notes</h2>
+        <textarea id="notes" placeholder="Thank you for your business!"></textarea>
+    </section>
+
+    <div class="bottom-actions">
+        <button class="primary" onclick="downloadPDF()">
+            Download Professional Invoice PDF
+        </button>
+    </div>
+
+    <p id="message" role="status"></p>
+
+</main>
+
+<!-- UPGRADE TO PRO POPUP -->
+
+<div id="upgradeModal" class="modal">
+    <div class="modal-content">
+
+        <button class="close-button" onclick="closeUpgrade()">×</button>
+
+        <div class="pro-icon">✦</div>
+
+        <h2>Upgrade to SmartInvoice Pro</h2>
+
+        <p>Unlock powerful tools for your business.</p>
+
+        <h1>$4.99 <small>/ month</small></h1>
+
+        <ul>
+            <li>Unlimited invoices</li>
+            <li>Professional invoice templates</li>
+            <li>Company logo upload</li>
+            <li>Invoice history</li>
+            <li>Advanced reports</li>
+            <li>Priority support</li>
+        </ul>
+
+        <button class="primary upgrade-button" onclick="startUpgrade()">
+            Get Pro
+        </button>
+
+        <p id="upgradeMessage"></p>
+
+        <small>Subscription payments coming soon.</small>
+
+    </div>
+</div>
+
+<footer>
+    SmartInvoice Generator | Built with HTML, CSS & JavaScript
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
